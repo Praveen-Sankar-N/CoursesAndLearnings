@@ -14,3 +14,9 @@ sudo apt update
 sudo apt install -y curl build-essential
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ```
+
+Install the bare-metal target used by the Makefile:
+
+```shell
+rustup target add thumbv7em-none-eabi
+```

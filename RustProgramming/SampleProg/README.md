@@ -21,11 +21,38 @@ Install the bare-metal target used by the Makefile:
 rustup target add thumbv7em-none-eabi
 ```
 
+## Reverse debugging with QEMU
+
+1. Run `make QemuRun` to record execution in `boot.rr`.
+2. In another terminal, run `make GdbRun`, then enter these GDB commands:
+
+   ```text
+   target remote :1234
+   continue
+   ```
+
+3. When ready to finish the recording, quit GDB, then stop QEMU in its
+   terminal (for example, with Ctrl-C). The recording file grows while the
+   guest runs, so do not leave the recording running longer than needed.
+4. Run `make QemuReplay`, reconnect GDB with `target remote :1234`, and
+   `continue` to the point you want to inspect. Use `reverse-stepi` (`rsi`)
+   to step back one instruction, or `reverse-continue` (`rc`) to find the
+   previous breakpoint.
+
+QEMU replay uses `boot-rr.qcow2` for the starting snapshot. The record and
+replay runs must use the same ELF and snapshot disk.
+
+If you see the Python `>>>` prompt, `pi` entered GDB's Python interpreter.
+Type `quit()` to return to `(gdb)` before entering GDB commands. QEMU supports
+`rsi` and `rc` for reverse debugging; use `rsi` rather than `rni`.
+
 ## Programmer's Model of Arm-M Class CPUs
 
 ![Cortex-M for Beginners](image.png)
 
 ### Reference: [Cortex-M for Beginners](https://community.arm.com/cfs-file/__key/telligent-evolution-components-attachments/01-2142-00-00-00-00-52-96/White-Paper-_2D00_-Cortex_2D00_M-for-Beginners-_2D00_-2016-_2800_final-v3_2900_.pdf)
+
+### Refer Stm32VLDiscovery Datasheet: [DataSheet](https://www.st.com/resource/en/user_manual/um0919-stm32vldiscovery-stm32-value-line-discovery-stmicroelectronics.pdf)
 
 ### How Does an Arm Cortex-M CPU Boot?
 

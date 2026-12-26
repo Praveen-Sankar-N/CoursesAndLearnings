@@ -5,12 +5,14 @@ boot.elf: boot.rs link.ld
 	make ObjDump
 RustCompile:
 	rustc \
-	--target thumbv7em-none-eabi \
+	--target thumbv7m-none-eabi \
+	-C debuginfo=2 \
 	-O \
 	-C linker=arm-none-eabi-gcc \
 	-C link-arg=-Tlink.ld \
 	-C link-arg=-nostartfiles \
 	boot.rs -o boot.elf
+
 
 ObjCopy:
 	arm-none-eabi-objcopy -O binary boot.elf boot.bin
